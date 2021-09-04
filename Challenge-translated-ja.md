@@ -29,7 +29,7 @@ The challenge is organized as 3 phases:
 
 1. Pretraining. During pretraining, Agents are allowed to slowly (statistically) learn typical features in the environment and how to control their gaze and select actions. However, no rewards are provided. Pretraining must therefore be unsupervised, or self-supervised according to some internal goals. The idea of pretraining is to develop some core capabilities before learning about the actual task. <br>事前トレーニング。事前トレーニング中、エージェントはゆっくりと（統計的に）環境の典型的な機能と、視線を制御してアクションを選択する方法を学習できます。ただし、報酬は提供されません。したがって、事前トレーニングは、いくつかの内部目標に従って、教師なし、または自己教師ありである必要があります。事前トレーニングのアイデアは、実際のタスクについて学習する前に、いくつかのコア機能を開発することです。
 
-2. Training. During training, Agents are provided with Reward signals that indicate the correct response (or not). During this phase, Agents should learn strategies for solving the different game types, and potentially how to detect the current game logic by observing the tutoring actions. <br>トレーニング。トレーニング中、エージェントには正しい応答（またはそうでない）を示す報酬信号が提供されます。このフェーズでは、エージェントはさまざまなゲームタイプを解決するための戦略と、個別指導のアクションを観察することによって現在のゲームロジックを検出する方法を学習する必要があります。
+2. Training. During training, Agents are provided with Reward signals that indicate the correct response (or not). During this phase, Agents should learn strategies for solving the different game types, and potentially how to detect the current game logic by observing the tutoring actions. <br>トレーニング。トレーニング中、エージェントには正しい応答を示す（または応答しない）報酬信号が提供されます。このフェーズでは、エージェントはさまざまなゲームタイプを解決するための戦略と、個別指導のアクションを観察することによって現在のゲームロジックを検出する方法を学習する必要があります。
 
 3. Evaluation. In the Evaluation phase the Agent must not permanently learn. Rewards are provided for consistency and performance measurement. However, the Agent can vary its internal state during Sessions, representing temporary or fast learning in response to observed Tutoring or Rewards. <br>評価。評価フェーズでは、エージェントは永続的に学習してはなりません。一貫性とパフォーマンスの測定に対して報酬が提供されます。ただし、エージェントはセッション中に内部状態を変化させることができ、観察された個別指導または報酬に応じて一時的または迅速な学習を表します。
 
@@ -64,7 +64,7 @@ There are six game types, i.e., delayed or non-delayed (2 types) × 3 types of f
  <br>ゲームには、遅延または非遅延（2種類）×3種類の機能（色、形、バーの位置）の6種類があります（バーの位置などの図を参照）。
 
 Operations such as rotation and expansion may be applied to the figures to be compared (invariant object identification). In the delayed match-to-sample task, the judgment must be done after the reference figure disappears from the screen. Given a new task set, the agent is to learn which features should be attended from a few example answers presented before working on the task (few-shot imitative rule learning, although a slowly reinforcement learning approach is also viable).
- <br>回転や拡張などの操作は、比較する図に適用できます（不変のオブジェクト識別）。遅延サンプル一致タスクでは、参照図が画面から消えた後に判断を行う必要があります。新しいタスクセットが与えられた場合、エージェントは、タスクに取り組む前に提示されたいくつかの回答例から、どの機能に参加する必要があるかを学習します（ゆっくりと強化する学習アプローチも実行可能ですが、数ショットの模倣ルール学習）。
+ <br>比較する図形には、回転や拡大などの操作を適用することができます（不変のオブジェクト識別）。遅延サンプル一致タスクでは、参照図が画面から消えた後に判断を行う必要があります。新しいタスクセットが与えられた場合、エージェントは、タスクに取り組む前に提示されたいくつかの回答例から、どの機能に参加する必要があるかを学習します（ゆっくりと強化する学習アプローチも実行可能ですが、数ショットの模倣ルール学習）。
 
 ### Delayed vs. Non-Delayed <br>遅延vs.非遅延
 Delayed matching to sample task: The agent has to remember the sample to match the target that appears after the sample disappears. 
@@ -86,7 +86,7 @@ The attribute that determines a correct "match" to the sample figure varies betw
 
 ## Scoring Details <br>スコアリングの詳細
 Each task has ten runs to use the average score.  
- <br>各タスクには、平均スコアを使用するための10回の実行があります。
+ 各タスクには、平均スコアを使用するための10回の実行があります。
 * Non-delayed shape: 60 points total <br>遅延のない形状：合計60ポイント
 * Non-delayed color: 20 points total <br>遅延のない色：合計20ポイント
 * Non-delayed bar position: 20 points total <br>遅延のないバーの位置：合計20ポイント
@@ -95,7 +95,7 @@ Each task has ten runs to use the average score.
 * Delayed bar position: 40 points total <br>遅延バー位置：合計40ポイント
 
 Total score: 300 points total  
- <br>合計スコア：合計300ポイント
+ 合計スコア：合計300ポイント
 
 # Active vision system <br>アクティブビジョンシステム
 The agent is will implement to have central and peripheral vision (like human beings). That is, only the central field of vision has high resolution. In order to recognize the figures precisely, the agent has to capture the figure in the central field. Comparing figures this way requires working memory. In addition the Agent must have motor strategies (optionally pre-trained) to explore the full screen and find the figures that are relevant to the task. 

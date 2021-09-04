@@ -19,7 +19,7 @@ Gameplay in the challenge is organized into Sessions. A session has 3 periods - 
  <br>チャレンジのゲームプレイはセッションに編成されています。セッションには3つの期間があります。個別指導期間では、ゲームの正しいロジックが数回示されます。個別指導期間からの移行を示す期間と、エージェント（または人間）プレーヤーが正しいアクションを生成する必要があるゲームプレイ期間。
 
 Game rules and logic persist for the duration of one Session only. Each Agent must complete many sessions.
- <br>ゲームのルールとロジックは、1つのセッションの間だけ存続します。各エージェントは多くのセッションを完了する必要があります。
+ <br>ゲームのルールとロジックは、1つのセッションの間のみ存続します。各エージェントは多くのセッションを完了する必要があります。
 
 ![Flowcharts describing the Hackathon tasks](https://github.com/wbap/WM_Hackathon/blob/master/resources/outline.png?raw=true)
 
@@ -29,7 +29,7 @@ The challenge is organized as 3 phases:
 
 1. Pretraining. During pretraining, Agents are allowed to slowly (statistically) learn typical features in the environment and how to control their gaze and select actions. However, no rewards are provided. Pretraining must therefore be unsupervised, or self-supervised according to some internal goals. The idea of pretraining is to develop some core capabilities before learning about the actual task. <br>事前トレーニング。事前トレーニング中、エージェントはゆっくりと（統計的に）環境の典型的な機能と、視線を制御してアクションを選択する方法を学習できます。ただし、報酬は提供されません。したがって、事前トレーニングは、いくつかの内部目標に従って、教師なし、または自己教師ありである必要があります。事前トレーニングのアイデアは、実際のタスクについて学習する前に、いくつかのコア機能を開発することです。
 
-2. Training. During training, Agents are provided with Reward signals that indicate the correct response (or not). During this phase, Agents should learn strategies for solving the different game types, and potentially how to detect the current game logic by observing the tutoring actions. <br>トレーニング。トレーニング中、エージェントには正しい応答を示す（または応答しない）報酬信号が提供されます。このフェーズでは、エージェントはさまざまなゲームタイプを解決するための戦略と、個別指導のアクションを観察することによって現在のゲームロジックを検出する方法を学習する必要があります。
+2. Training. During training, Agents are provided with Reward signals that indicate the correct response (or not). During this phase, Agents should learn strategies for solving the different game types, and potentially how to detect the current game logic by observing the tutoring actions. <br>トレーニング。トレーニング中、エージェントには正しい応答（またはそうでない）を示す報酬信号が提供されます。このフェーズでは、エージェントはさまざまなゲームタイプを解決するための戦略と、個別指導のアクションを観察することによって現在のゲームロジックを検出する方法を学習する必要があります。
 
 3. Evaluation. In the Evaluation phase the Agent must not permanently learn. Rewards are provided for consistency and performance measurement. However, the Agent can vary its internal state during Sessions, representing temporary or fast learning in response to observed Tutoring or Rewards. <br>評価。評価フェーズでは、エージェントは永続的に学習してはなりません。一貫性とパフォーマンスの測定に対して報酬が提供されます。ただし、エージェントはセッション中に内部状態を変化させることができ、観察された個別指導または報酬に応じて一時的または迅速な学習を表します。
 
@@ -77,23 +77,22 @@ Non-delayed matching to sample task: When the agent matches the sample to the ta
 The attribute that determines a correct "match" to the sample figure varies between Sessions. In each Session, one attribute should be used to match the original sample. This attribute can be discovered during Tutoring.
  <br>サンプル図との正しい「一致」を決定する属性は、セッションによって異なります。各セッションでは、元のサンプルと一致させるために1つの属性を使用する必要があります。この属性は、個別指導中に発見できます。
 
-* Colors: The agent is to attend the color of the sample and ignores other features. The figure in the correct target may differ in its shape, size, and orientation from the sample figure. There will be 4 colors:  Light Blue, Light Green, Yellow, Pink.
-* Shapes: The agent is to attend the shape of the sample and ignores other features.  The figure in the correct target may differ in its color, size, and orientation from the sample figure. There will be 5 shapes: Barred_Ring, Triangle, Crescent, Heart, Pentagon.
-* Transformations (×3). No transformation, size reduction, orientation change (+/-45°) 
-* Bar positions: The agent is to attend the position of the bar in the sample and ignores other features. The figure in the correct target may differ in its shape, color, size, and orientation from the sample figure (it is to test the cognition of where the figure is placed). There will be 4 positions (see figure below):
- <br>*色：エージェントはサンプルの色に注意を払い、他の機能を無視します。正しいターゲットの図は、サンプルの図とは形状、サイズ、向きが異なる場合があります。ライトブルー、ライトグリーン、イエロー、ピンクの4色をご用意しました。 *形状：エージェントはサンプルの形状に対応し、他の機能を無視します。正しいターゲットの図は、サンプルの図とは色、サイズ、向きが異なる場合があります。 Barred_Ring、Triangle、Crescent、Heart、Pentagonの5つの形状があります。 *変換（×3）。変形なし、サイズ縮小、方向変更なし（+/- 45°）*バーの位置：エージェントはサンプル内のバーの位置に注意を払い、他の機能を無視します。正しいターゲットの図は、サンプルの図とは形状、色、サイズ、向きが異なる場合があります（図が配置されている場所の認識をテストするためです）。 4つのポジションがあります（下の図を参照）：
+* Colors: The agent is to attend the color of the sample and ignores other features. The figure in the correct target may differ in its shape, size, and orientation from the sample figure. There will be 4 colors:  Light Blue, Light Green, Yellow, Pink. <br>色：エージェントはサンプルの色に注意を払い、他の機能を無視します。正しいターゲットの図は、サンプルの図とは形状、サイズ、向きが異なる場合があります。ライトブルー、ライトグリーン、イエロー、ピンクの4色をご用意しました。
+* Shapes: The agent is to attend the shape of the sample and ignores other features.  The figure in the correct target may differ in its color, size, and orientation from the sample figure. There will be 5 shapes: Barred_Ring, Triangle, Crescent, Heart, Pentagon. <br>形状：エージェントはサンプルの形状に注意を払い、他の機能を無視します。正しいターゲットの図は、サンプルの図とは色、サイズ、向きが異なる場合があります。 Barred_Ring、Triangle、Crescent、Heart、Pentagonの5つの形状があります。
+* Transformations (×3). No transformation, size reduction, orientation change (+/-45°) <br>変換（×3）。変形なし、サイズ縮小、方向変更（+/- 45°）
+* Bar positions: The agent is to attend the position of the bar in the sample and ignores other features. The figure in the correct target may differ in its shape, color, size, and orientation from the sample figure (it is to test the cognition of where the figure is placed). There will be 4 positions (see figure below): <br>バーの位置：エージェントはサンプル内のバーの位置に注意を払い、他の機能を無視します。正しいターゲットの図は、サンプルの図とは形状、色、サイズ、向きが異なる場合があります（図が配置されている場所の認識をテストするためです）。 4つのポジションがあります（下の図を参照）：
 
 ![Varying stimuli positions](https://github.com/wbap/WM_Hackathon/blob/master/resources/stimuli%20positions.png?raw=true)
 
 ## Scoring Details <br>スコアリングの詳細
 Each task has ten runs to use the average score.  
-* Non-delayed shape: 60 points total  
-* Non-delayed color: 20 points total  
-* Non-delayed bar position: 20 points total  
-* Delayed shape: 120 points total  
-* Delayed color: 40 points total  
-* Delayed bar position: 40 points total  
- <br>各タスクには、平均スコアを使用するための10回の実行があります。 *非遅延形状：合計60ポイント*非遅延色：合計20ポイント*非遅延バー位置：合計20ポイント*遅延形状：合計120ポイント*遅延色：合計40ポイント*遅延バー位置：合計40ポイント
+ <br>各タスクには、平均スコアを使用するための10回の実行があります。
+* Non-delayed shape: 60 points total <br>遅延のない形状：合計60ポイント
+* Non-delayed color: 20 points total <br>遅延のない色：合計20ポイント
+* Non-delayed bar position: 20 points total <br>遅延のないバーの位置：合計20ポイント
+* Delayed shape: 120 points total <br>遅延形状：合計120ポイント
+* Delayed color: 40 points total <br>遅延色：合計40ポイント
+* Delayed bar position: 40 points total <br>遅延バー位置：合計40ポイント
 
 Total score: 300 points total  
  <br>合計スコア：合計300ポイント
